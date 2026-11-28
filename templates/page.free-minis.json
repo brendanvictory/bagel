@@ -100,7 +100,8 @@
       ],
       "settings": {
         "eyebrow": "How the deal works",
-        "heading": "12 bagels. 6 minis. Zero shipping fees.",
+        "heading": "12 bagels. 6 minis.",
+        "heading_accent": "Zero shipping fees.",
         "text": "",
         "anchor": "deal",
         "cta_label": "",
