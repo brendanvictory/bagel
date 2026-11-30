@@ -671,7 +671,9 @@
       f('[data-bbb-lead-first]').value = parts.shift();
       f('[data-bbb-lead-last]').value = parts.join(' ');
       const tags = ['lead', `lead-${cfg.lead.source || 'builder'}`, `zip-${zip}`];
-      if (smsEl && smsEl.checked && phone) tags.push('sms-optin');
+      // Shopify's customer form drops phone numbers, so the opted-in number rides along as a tag
+      // (sms-phone-1XXXXXXXXXX). Flow "NYBE - Lead SMS consent" moves it onto the profile, marks SMS consent, then removes the tag.
+      if (smsEl && smsEl.checked && phone) tags.push('sms-optin', `sms-phone-${phone.replace(/\D/g, '')}`);
       if (!ok) tags.push('out-of-area');
       f('[data-bbb-lead-tags]').value = tags.join(', ');
       const phoneField = f('[data-bbb-lead-phone-field]');
