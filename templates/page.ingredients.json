@@ -42,7 +42,7 @@
           "type": "step",
           "settings": {
             "title": "Rest overnight",
-            "icon": "clock",
+            "icon": "moon",
             "text": "<p>The shaped dough rests cold overnight. The slow rise builds flavor and a blistered crust.</p>"
           }
         },
@@ -58,7 +58,7 @@
           "type": "step",
           "settings": {
             "title": "Top and bake",
-            "icon": "flame",
+            "icon": "oven",
             "text": "<p>Toppings go on while the bagels are still wet. Then they bake in a hot oven until golden and crisp outside, chewy inside.</p>"
           }
         },
