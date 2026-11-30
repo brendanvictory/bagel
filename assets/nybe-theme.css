@@ -752,3 +752,54 @@ body:has(#Details-menu-drawer-container[open]) .bbb-sticky-cta { display: none !
   .nybe-ingredients tbody tr { padding: 1rem 0; border-bottom: 1px solid rgba(8, 45, 92, 0.15); }
   .nybe-ingredients th, .nybe-ingredients td { border: 0; padding: 0.3rem 1.2rem; }
 }
+
+/* ---------- Ingredients by flavor ---------- */
+.nybe-ing__intro { max-width: 60rem; margin: 1.2rem auto 0; font-size: 1.7rem; line-height: 1.6; color: var(--bbb-muted, #4a5568); }
+.nybe-ing__intro p { margin: 0; }
+.nybe-ing__dough {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem 1.8rem; align-items: center;
+  max-width: 96rem; margin: 0 auto 3.2rem; padding: 2rem 2.4rem; border-radius: 2rem; background: #fff; box-shadow: var(--nybe-shadow, 0 1rem 3rem rgba(120, 70, 20, 0.08));
+}
+.nybe-ing__dough-icon { display: grid; place-items: center; width: 5.6rem; height: 5.6rem; border-radius: 50%; background: #f47b201a; color: var(--nybe-orange); }
+.nybe-ing__dough-title { margin: 0 0 0.8rem; font-family: var(--font-heading-family); font-size: 1.8rem; font-weight: 800; color: var(--nybe-navy); }
+.nybe-ing__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.nybe-ing__chip { padding: 0.6rem 1.4rem; border-radius: 999px; background: #fff6e8; border: 0.1rem solid #f3dcc0; color: var(--nybe-navy); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+.nybe-ing__badge-ok { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.2rem; border-radius: 999px; background: #eaf6ee; color: #1e7b34; font-size: 1.4rem; font-weight: 800; }
+@media screen and (min-width: 750px) {
+  .nybe-ing__dough { grid-template-columns: auto minmax(0, 1fr) auto; padding: 2.4rem 3.2rem; }
+  .nybe-ing__badge-ok { grid-column: auto; justify-self: end; }
+}
+/* flex so a short last row is centred */
+.nybe-ing__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; }
+.nybe-ing__grid > li { flex: 0 0 100%; }
+@media screen and (min-width: 600px) { .nybe-ing__grid { gap: 2rem; } .nybe-ing__grid > li { flex-basis: calc((100% - 2rem) / 2); } }
+@media screen and (min-width: 990px) { .nybe-ing__grid { gap: 2.4rem; } .nybe-ing__grid > li { flex-basis: calc((100% - 4.8rem) / 3); } }
+.nybe-ing__card { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1.4rem; border-radius: 2rem; background: #fff; box-shadow: 0 0.2rem 0.6rem rgba(120, 70, 20, 0.05), 0 1rem 3rem rgba(120, 70, 20, 0.08); }
+@media screen and (min-width: 600px) { .nybe-ing__card { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0; padding: 0; overflow: hidden; } }
+.nybe-ing__media { position: relative; aspect-ratio: 1; border-radius: 1.4rem; background: #fff6e8; display: grid; place-items: center; }
+@media screen and (min-width: 600px) { .nybe-ing__media { aspect-ratio: 16 / 9; border-radius: 0; } }
+.nybe-ing__img { width: 78%; height: 78%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.25s; }
+.nybe-ing__card:hover .nybe-ing__img { transform: scale(1.04) rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) { .nybe-ing__img { transition: none; } .nybe-ing__card:hover .nybe-ing__img { transform: none; } }
+.nybe-ing__noimg { color: #e6c9a6; }
+.nybe-ing__badge { position: absolute; top: 0.8rem; left: 0.8rem; padding: 0.4rem 1rem; border-radius: 999px; background: linear-gradient(180deg, var(--nybe-cta-1), var(--nybe-cta-2)); color: #fff; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+@media screen and (min-width: 600px) { .nybe-ing__badge { top: 1.4rem; left: 1.4rem; font-size: 1.25rem; } }
+.nybe-ing__body { display: grid; gap: 0.8rem; min-width: 0; }
+@media screen and (min-width: 600px) { .nybe-ing__body { padding: 2rem 2.2rem 2.4rem; } }
+.nybe-ing__name { margin: 0; font-family: var(--font-heading-family); font-size: 2rem; font-weight: 900; line-height: 1.15; color: var(--nybe-navy); }
+.nybe-ing__text { margin: 0; font-size: 1.5rem; line-height: 1.55; color: var(--bbb-muted, #4a5568); }
+.nybe-ing__contains { margin: 0.2rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.nybe-ing__contains-label { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nybe-navy); margin-right: 0.2rem; }
+.nybe-ing__allergen { padding: 0.3rem 1rem; border-radius: 999px; border: 0.15rem solid #d6dbe4; color: var(--nybe-navy); font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.nybe-ing__allergen--hl { border-color: var(--nybe-orange); background: #fff1e4; color: #b4500a; }
+.nybe-ing__allergens {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.6rem; align-items: start;
+  max-width: 96rem; margin: 4rem auto 0; padding: 2.4rem; border-radius: 2rem; background: #fff; border: 0.2rem solid #f3dcc0;
+}
+@media screen and (min-width: 750px) { .nybe-ing__allergens { padding: 3.2rem 3.6rem; gap: 2.4rem; } }
+.nybe-ing__allergens-icon { display: grid; place-items: center; width: 5.6rem; height: 5.6rem; border-radius: 50%; background: var(--nybe-navy); color: #fff; }
+.nybe-ing__allergens-title { margin: 0 0 0.8rem; font-family: var(--font-heading-family); font-size: 2.2rem; font-weight: 900; color: var(--nybe-navy); }
+.nybe-ing__allergens-text { font-size: 1.6rem; line-height: 1.6; color: var(--nybe-navy); }
+.nybe-ing__allergens-text p, .nybe-ing__allergens-note p { margin: 0 0 0.8rem; }
+.nybe-ing__allergens-note { margin-top: 0.4rem; font-size: 1.4rem; line-height: 1.55; color: var(--bbb-muted, #4a5568); }
+.nybe-ing__allergens-note a { color: var(--nybe-navy); font-weight: 700; }
