@@ -736,3 +736,19 @@ body:has(#Details-menu-drawer-container[open]) .bbb-sticky-cta { display: none !
   content: ''; position: absolute; left: 0.05em; right: -0.1em; bottom: -0.16em; height: 0.12em;
   background: var(--nybe-orange); border-radius: 50%; transform: rotate(-1.5deg); opacity: 0.95;
 }
+
+/* Ingredients page: one table of flavors and what's in them */
+.nybe-ingredients { max-width: 86rem; margin: 0 auto; }
+.nybe-ingredients h2 { margin: 0 0 0.8rem; }
+.nybe-ingredients table { width: 100%; border-collapse: collapse; margin: 1.6rem 0 2.4rem; font-size: 1.6rem; table-layout: auto; }
+.nybe-ingredients th, .nybe-ingredients td { text-align: left; vertical-align: top; padding: 1.2rem 1.4rem; border-bottom: 1px solid rgba(8, 45, 92, 0.15); }
+.nybe-ingredients thead th { background: #082d5c; color: #fff; font-size: 1.4rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.nybe-ingredients tbody th { white-space: nowrap; font-weight: 700; color: #082d5c; }
+.nybe-ingredients tbody tr:nth-child(even) { background: #fff4e2; }
+.nybe-ingredients .nybe-ingredients__note { font-size: 1.4rem; opacity: 0.85; }
+@media screen and (max-width: 749px) {
+  .nybe-ingredients table, .nybe-ingredients tbody, .nybe-ingredients tr, .nybe-ingredients th, .nybe-ingredients td { display: block; }
+  .nybe-ingredients thead { display: none; }
+  .nybe-ingredients tbody tr { padding: 1rem 0; border-bottom: 1px solid rgba(8, 45, 92, 0.15); }
+  .nybe-ingredients th, .nybe-ingredients td { border: 0; padding: 0.3rem 1.2rem; }
+}
