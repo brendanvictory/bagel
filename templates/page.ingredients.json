@@ -96,11 +96,151 @@
         "padding_bottom": 48
       }
     },
-    "main": {
-      "type": "main-page",
+    "ingredients": {
+      "type": "nybe-ingredients",
+      "blocks": {
+        "f_plain": {
+          "type": "flavor",
+          "settings": {
+            "handle": "plain",
+            "name": "Plain",
+            "ingredients": "Our dough: high-gluten wheat flour, water, malted barley syrup, salt, yeast.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_everything": {
+          "type": "flavor",
+          "settings": {
+            "handle": "everything",
+            "name": "Everything",
+            "ingredients": "Our dough, topped with sesame seeds, poppy seeds, dried onion, dried garlic and coarse salt.",
+            "contains": "Wheat, sesame",
+            "badge": ""
+          }
+        },
+        "f_sesame": {
+          "type": "flavor",
+          "settings": {
+            "handle": "sesame",
+            "name": "Sesame",
+            "ingredients": "Our dough, topped with sesame seeds.",
+            "contains": "Wheat, sesame",
+            "badge": ""
+          }
+        },
+        "f_poppy": {
+          "type": "flavor",
+          "settings": {
+            "handle": "poppy",
+            "name": "Poppy",
+            "ingredients": "Our dough, topped with poppy seeds.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_onion": {
+          "type": "flavor",
+          "settings": {
+            "handle": "onion",
+            "name": "Onion",
+            "ingredients": "Our dough, topped with dried minced onion.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_garlic": {
+          "type": "flavor",
+          "settings": {
+            "handle": "garlic",
+            "name": "Garlic",
+            "ingredients": "Our dough, topped with dried minced garlic.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_cinnamon_raisin": {
+          "type": "flavor",
+          "settings": {
+            "handle": "cinnamon-raisin",
+            "name": "Cinnamon Raisin",
+            "ingredients": "Our dough with raisins, cinnamon and sugar.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_egg": {
+          "type": "flavor",
+          "settings": {
+            "handle": "egg",
+            "name": "Egg",
+            "ingredients": "Our dough with eggs and sugar.",
+            "contains": "Wheat, egg",
+            "badge": ""
+          }
+        },
+        "f_whole_wheat": {
+          "type": "flavor",
+          "settings": {
+            "handle": "whole-wheat",
+            "name": "Whole Wheat",
+            "ingredients": "Whole wheat flour, high-gluten wheat flour, water, malted barley syrup, salt, yeast.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_pumpernickel": {
+          "type": "flavor",
+          "settings": {
+            "handle": "pumpernickel",
+            "name": "Pumpernickel",
+            "ingredients": "Our dough with rye flour, cocoa powder and molasses.",
+            "contains": "Wheat",
+            "badge": ""
+          }
+        },
+        "f_red_and_green_swirl": {
+          "type": "flavor",
+          "settings": {
+            "handle": "red-and-green-swirl",
+            "name": "Red & Green Swirl",
+            "ingredients": "Our dough, colored red and green with food coloring and swirled together.",
+            "contains": "Wheat",
+            "badge": "Christmas only"
+          }
+        }
+      },
+      "block_order": [
+        "f_plain",
+        "f_everything",
+        "f_sesame",
+        "f_poppy",
+        "f_onion",
+        "f_garlic",
+        "f_cinnamon_raisin",
+        "f_egg",
+        "f_whole_wheat",
+        "f_pumpernickel",
+        "f_red_and_green_swirl"
+      ],
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 56
+        "eyebrow": "Ingredients",
+        "heading": "What's in each flavor",
+        "text": "<p>Every bagel starts with the same simple dough. Here's what each flavor adds.</p>",
+        "dough_title": "Every bagel starts with",
+        "dough": "High-gluten wheat flour, Water, Malted barley syrup, Salt, Yeast",
+        "dough_badge": "No preservatives",
+        "products": [
+          "build-your-box",
+          "christmas-dozen"
+        ],
+        "allergen_title": "Allergens",
+        "allergen_text": "<p>All of our bagels contain wheat and gluten (including barley malt). Some flavors contain sesame or egg, as listed above. Our commissary is a kosher facility with a peanut-free process. Because every flavor is made in the same kitchen, any bagel may come into contact with sesame, poppy seeds or egg.</p>",
+        "allergen_note": "<p>Recipes can change. If you have a food allergy, email <a href=\"mailto:help@nybagelexpress.com\">help@nybagelexpress.com</a> before you order and we'll confirm the details for you.</p>",
+        "anchor": "ingredients",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 72
       }
     },
     "cta": {
@@ -122,7 +262,7 @@
   "order": [
     "hero",
     "process",
-    "main",
+    "ingredients",
     "cta"
   ]
 }

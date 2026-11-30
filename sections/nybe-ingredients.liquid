@@ -1,0 +1,145 @@
+{%- comment -%}
+  New York Bagel Express — Ingredients by flavor
+  Base-dough panel, one card per flavor (photo, ingredients, "Contains" allergen chips, optional badge) and an
+  allergen notice. One "Flavor" block per card. The photo is the flavor entry's photo (the evened-out version when
+  Theme settings → Bagel flavor photos is on), found by the block's flavor handle on the chosen products;
+  a block can also set its own image.
+{%- endcomment -%}
+<section
+  id="{{ section.settings.anchor | default: 'ingredients' | handleize }}"
+  class="nybe-ing color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient"
+  style="--bbb-pad-top: {{ section.settings.padding_top }}px; --bbb-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="nybe-ing-heading-{{ section.id }}"
+>
+  <div class="page-width bbb-section">
+    <header class="bbb-section__header">
+      {%- if section.settings.eyebrow != blank -%}<p class="bbb-eyebrow nybe-rule">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="nybe-ing-heading-{{ section.id }}" class="bbb-display bbb-display--l">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="nybe-ing__intro">{{ section.settings.text }}</div>{%- endif -%}
+    </header>
+
+    {%- assign dough = section.settings.dough | split: ',' -%}
+    {%- if dough.size > 0 -%}
+      <div class="nybe-ing__dough">
+        <span class="nybe-ing__dough-icon" aria-hidden="true">{% render 'bbb-icon', name: 'wheat', size: 30, stroke: 1.75 %}</span>
+        <div class="nybe-ing__dough-body">
+          <p class="nybe-ing__dough-title">{{ section.settings.dough_title | escape }}</p>
+          <ul class="nybe-ing__chips" role="list">
+            {%- for d in dough -%}<li class="nybe-ing__chip">{{ d | strip | escape }}</li>{%- endfor -%}
+          </ul>
+        </div>
+        {%- if section.settings.dough_badge != blank -%}
+          <span class="nybe-ing__badge-ok">{% render 'bbb-icon', name: 'check-circle', size: 18, stroke: 2.25 %}{{ section.settings.dough_badge | escape }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="nybe-ing__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign h = block.settings.handle | strip
+          assign f_match = nil
+          for p in section.settings.products
+            for f in p.metafields.custom.flavors.value
+              if f.system.handle == h
+                assign f_match = f
+                break
+              endif
+            endfor
+            if f_match
+              break
+            endif
+          endfor
+          assign f_name = block.settings.name
+          if f_name == blank and f_match
+            assign f_name = f_match.name.value
+          endif
+        -%}
+        {%- capture f_even -%}{%- if f_match -%}{% render 'nybe-flavor-src', flavor: f_match %}{%- endif -%}{%- endcapture -%}
+        <li class="nybe-ing__card" {{ block.shopify_attributes }}>
+          <div class="nybe-ing__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 340px, (min-width: 600px) 45vw, 40vw', alt: f_name, class: 'nybe-ing__img' }}
+            {%- elsif f_even != blank -%}
+              <img src="{{ f_even }}" alt="{{ f_name | escape }}" width="600" height="600" loading="lazy" class="nybe-ing__img">
+            {%- elsif f_match and f_match.image.value != blank -%}
+              {{ f_match.image.value | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 340px, (min-width: 600px) 45vw, 40vw', alt: f_name, class: 'nybe-ing__img' }}
+            {%- else -%}
+              <span class="nybe-ing__noimg" aria-hidden="true">{% render 'bbb-icon', name: 'bagel', size: 56, stroke: 1.5 %}</span>
+            {%- endif -%}
+            {%- if block.settings.badge != blank -%}<span class="nybe-ing__badge">{{ block.settings.badge | escape }}</span>{%- endif -%}
+          </div>
+          <div class="nybe-ing__body">
+            <h3 class="nybe-ing__name">{{ f_name | escape }}</h3>
+            {%- if block.settings.ingredients != blank -%}<p class="nybe-ing__text">{{ block.settings.ingredients | escape }}</p>{%- endif -%}
+            {%- assign alg_list = block.settings.contains | split: ',' -%}
+            {%- if alg_list.size > 0 -%}
+              <p class="nybe-ing__contains">
+                <span class="nybe-ing__contains-label">Contains</span>
+                {%- for c in alg_list -%}
+                  {%- assign c_s = c | strip -%}
+                  {%- assign c_d = c_s | downcase -%}
+                  <span class="nybe-ing__allergen{% if c_d != 'wheat' %} nybe-ing__allergen--hl{% endif %}">{{ c_s | capitalize | escape }}</span>
+                {%- endfor -%}
+              </p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.allergen_title != blank or section.settings.allergen_text != blank -%}
+      <div class="nybe-ing__allergens" role="note">
+        <span class="nybe-ing__allergens-icon" aria-hidden="true">{% render 'bbb-icon', name: 'shield', size: 30, stroke: 1.75 %}</span>
+        <div>
+          {%- if section.settings.allergen_title != blank -%}<h3 class="nybe-ing__allergens-title">{{ section.settings.allergen_title | escape }}</h3>{%- endif -%}
+          {%- if section.settings.allergen_text != blank -%}<div class="nybe-ing__allergens-text">{{ section.settings.allergen_text }}</div>{%- endif -%}
+          {%- if section.settings.allergen_note != blank -%}<div class="nybe-ing__allergens-note">{{ section.settings.allergen_note }}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ingredients by flavor",
+  "tag": "div",
+  "class": "nybe-ing-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Ingredients" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What's in each flavor" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "header", "content": "Base dough" },
+    { "type": "text", "id": "dough_title", "label": "Title", "default": "Every bagel starts with" },
+    { "type": "text", "id": "dough", "label": "Dough ingredients (comma-separated)", "default": "High-gluten wheat flour, Water, Malted barley syrup, Salt, Yeast" },
+    { "type": "text", "id": "dough_badge", "label": "Badge", "default": "No preservatives" },
+    { "type": "header", "content": "Flavor photos" },
+    { "type": "product_list", "id": "products", "label": "Products to take flavor photos from", "limit": 4, "info": "Each flavor block's handle is looked up in these products' flavors." },
+    { "type": "header", "content": "Allergens" },
+    { "type": "text", "id": "allergen_title", "label": "Title", "default": "Allergens" },
+    { "type": "richtext", "id": "allergen_text", "label": "Text" },
+    { "type": "richtext", "id": "allergen_note", "label": "Small print" },
+    { "type": "header", "content": "Layout" },
+    { "type": "text", "id": "anchor", "label": "Anchor for links", "default": "ingredients" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "flavor",
+      "name": "Flavor",
+      "settings": [
+        { "type": "text", "id": "handle", "label": "Flavor handle", "info": "e.g. plain, cinnamon-raisin, red-and-green-swirl (for the photo)" },
+        { "type": "text", "id": "name", "label": "Name", "info": "Empty = the flavor's name" },
+        { "type": "textarea", "id": "ingredients", "label": "Ingredients" },
+        { "type": "text", "id": "contains", "label": "Contains (comma-separated)", "default": "Wheat" },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "e.g. Christmas only" },
+        { "type": "image_picker", "id": "image", "label": "Photo (optional override)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ingredients by flavor" }]
+}
+{% endschema %}
