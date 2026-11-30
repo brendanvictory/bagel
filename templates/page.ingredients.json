@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bbb-page-hero",
+      "settings": {
+        "eyebrow": "What's in our bagels",
+        "heading": "Simple",
+        "heading_accent": "ingredients.",
+        "text": "<p>Real New York bagels start with flour, water, malt, salt and yeast. Here's what goes into every flavor, and how we boil and bake them.</p>",
+        "cta_label": "Build your box",
+        "cta_link": "shopify://products/build-your-box",
+        "cta2_label": "",
+        "cta2_link": "",
+        "show_image": false,
+        "image_alt": "",
+        "spray": true,
+        "color_scheme": "scheme-5",
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "process": {
+      "type": "bbb-process",
+      "blocks": {
+        "s1": {
+          "type": "stage",
+          "settings": {
+            "kicker": "Step 1",
+            "title": "Mix a stiff dough",
+            "icon": "chef-hat",
+            "text": "<p>High-gluten flour, cold water, malted barley syrup, salt and yeast, mixed into a firm, low-water dough. That's what gives a New York bagel its chew.</p>"
+          }
+        },
+        "s2": {
+          "type": "stage",
+          "settings": {
+            "kicker": "Step 2",
+            "title": "Shape by hand",
+            "icon": "bagel",
+            "text": "<p>Each bagel is portioned and rolled into a ring, then set on boards.</p>"
+          }
+        },
+        "s3": {
+          "type": "stage",
+          "settings": {
+            "kicker": "Step 3",
+            "title": "Rest overnight",
+            "icon": "clock",
+            "text": "<p>The shaped dough rests cold overnight. The slow rise builds flavor and a blistered crust.</p>"
+          }
+        },
+        "s4": {
+          "type": "stage",
+          "settings": {
+            "kicker": "Step 4",
+            "title": "Boil in malt water",
+            "icon": "flame",
+            "text": "<p>Every bagel goes into a kettle of boiling water with malt for about a minute. The boil sets the crust and gives the shine.</p>"
+          }
+        },
+        "s5": {
+          "type": "stage",
+          "settings": {
+            "kicker": "Step 5",
+            "title": "Top and bake",
+            "icon": "flame",
+            "text": "<p>Toppings go on while the bagels are still wet. Then they bake in a hot oven until golden and crisp outside, chewy inside.</p>"
+          }
+        },
+        "s6": {
+          "type": "stage",
+          "settings": {
+            "kicker": "Step 6",
+            "title": "Packed and shipped the same day",
+            "icon": "package",
+            "text": "<p>Bagels are packed in sleeves of 3 and ship from our Long Island commissary the day they're baked.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "settings": {
+        "eyebrow": "How we make them",
+        "heading": "Boiled, then baked. The New York way.",
+        "text": "",
+        "anchor": "process",
+        "spray": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 48
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 56
+      }
+    },
+    "cta": {
+      "type": "bbb-cta-band",
+      "settings": {
+        "heading": "Your dozen. Your rules.",
+        "text": "<p>Build your box in under a minute.</p>",
+        "cta_label": "Build your box",
+        "cta_link": "shopify://products/build-your-box",
+        "bundled_bg": "pile",
+        "overlay_opacity": 55,
+        "spray": true,
+        "color_scheme": "scheme-3",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "process",
+    "main",
+    "cta"
+  ]
+}
