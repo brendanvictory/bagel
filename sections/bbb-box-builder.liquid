@@ -59,6 +59,21 @@
   assign total_bagels = sleeves | times: per_sleeve
   assign flavors = bp.metafields.custom.flavors.value
   assign addons = bp.metafields.custom.addons.value
+  # Box-space add-ons (tag "box-space": minis, chips): only one fits in a box, and none on promo pages (the free item fills the spot)
+  assign addons_shown = 0
+  assign space_shown = 0
+  for a in addons
+    if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku
+      continue
+    endif
+    if promo_on and a.tags contains 'box-space'
+      continue
+    endif
+    assign addons_shown = addons_shown | plus: 1
+    if a.tags contains 'box-space'
+      assign space_shown = space_shown | plus: 1
+    endif
+  endfor
 
   assign best_alloc = nil
   for alloc in variant.selling_plan_allocations
@@ -426,20 +441,22 @@
             </section>
           {%- endif -%}
 
-          {%- if addons != blank -%}
+          {%- if addons_shown > 0 -%}
             <section class="bbb-card2" aria-labelledby="bbb-addons-{{ section.id }}">
               <div class="bbb-card2__head">
                 <h3 class="bbb-card2__title" id="bbb-addons-{{ section.id }}">{{ section.settings.step2_title | escape }}{% if b_copy and b_copy.settings.addons_tag != blank %} <span class="nybe-tag">{{ b_copy.settings.addons_tag | escape }}</span>{% endif %}</h3>
                 {%- if section.settings.step2_hint != blank -%}<p class="bbb-card2__hint">{{ section.settings.step2_hint | escape }}</p>{%- endif -%}
+              {%- if space_shown > 1 -%}<p class="bbb-card2__hint">Room for one snack per box: pick minis or chips.</p>{%- endif -%}
               </div>
               <ul class="bbb-addons" role="list">
                 {%- for a in addons -%}
                   {%- if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku -%}{%- continue -%}{%- endif -%}
+                  {%- if promo_on and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
                   {%- assign av = a.selected_or_first_available_variant -%}
                   {%- if av -%}
                     <li>
                       <label class="bbb-addon">
-                        <input type="checkbox" class="bbb-addon__input" data-bbb-addon="{{ av.id }}" value="{{ av.id }}"{% unless av.available %} disabled{% endunless %}>
+                        <input type="checkbox" class="bbb-addon__input" data-bbb-addon="{{ av.id }}" value="{{ av.id }}"{% if a.tags contains 'box-space' %} data-bbb-space{% endif %}{% unless av.available %} disabled{% endunless %}>
                         <span class="bbb-addon__media" aria-hidden="true">
                           {%- if a.featured_image != blank -%}
                             {{ a.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', class: 'bbb-addon__img' }}
@@ -770,6 +787,7 @@
           {%- assign printed = false -%}
           {%- for a in addons -%}
             {%- if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku -%}{%- continue -%}{%- endif -%}
+                  {%- if promo_on and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
             {%- assign av = a.selected_or_first_available_variant -%}
             {%- if printed -%},{%- endif -%}
             {%- assign printed = true -%}
