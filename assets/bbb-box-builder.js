@@ -543,8 +543,15 @@
       state.planId = e.target.value;
       state.option = 'subscription';
     } else if (e.target.matches('[data-bbb-addon]')) {
-      if (e.target.checked) state.addons.add(e.target.value);
-      else state.addons.delete(e.target.value);
+      if (e.target.checked) {
+        state.addons.add(e.target.value);
+        // Only one box-space add-on (minis or chips) fits in a box: picking one clears the other
+        if (e.target.hasAttribute('data-bbb-space')) {
+          $$('[data-bbb-addon][data-bbb-space]').forEach((cb) => {
+            if (cb !== e.target && cb.checked) { cb.checked = false; state.addons.delete(cb.value); }
+          });
+        }
+      } else state.addons.delete(e.target.value);
     }
     render();
   });
