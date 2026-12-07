@@ -655,3 +655,39 @@
 @media screen and (max-width: 989px) {
   .bbb-builder[data-step='1'], .bbb-builder:not(.is-full)[data-step='1'] { padding-bottom: 4.8rem; }
 }
+
+/* ---------- Priority Packing add-on: full-width card (styled like the Subscribe and Save option) ---------- */
+.bbb-addons > li.nybe-pp-li { grid-column: 1 / -1; }
+.nybe-pp {
+  position: relative; display: grid; width: 100%; cursor: pointer;
+  grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: 'check logo main price' 'foot foot foot foot';
+  align-items: center; column-gap: 1.6rem; row-gap: 1.4rem;
+  padding: 1.8rem 2rem; border: 0.2rem solid #e4d6c2; border-radius: 1.6rem; background: #fff;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.nybe-pp:hover { border-color: #d9c4a6; }
+.nybe-pp:has(.bbb-addon__input:checked) { border-color: #f47b20; background: #fff6e8; }
+.bbb-addons .nybe-pp .nybe-pp__check { grid-area: check; position: static; align-self: center; width: 2.6rem; height: 2.6rem; box-shadow: none; border-color: #b7aa97; background: #fff; }
+.nybe-pp .bbb-addon__input:checked ~ .nybe-pp__check { background: #f47b20; border-color: #f47b20; }
+.nybe-pp__logo { grid-area: logo; display: grid; place-items: center; width: 5.6rem; height: 5.6rem; border-radius: 1.2rem; background: #f6efe4; }
+.nybe-pp__logo img { display: block; width: auto; height: 3.6rem; }
+.nybe-pp__main { grid-area: main; display: grid; gap: 0.4rem; min-width: 0; }
+.nybe-pp__title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.nybe-pp__name { font-family: var(--font-heading-family); font-size: 1.8rem; font-weight: 800; line-height: 1.2; color: var(--bbb-ink, #082d5c); }
+.nybe-pp__badge { padding: 0.3rem 0.9rem; border-radius: 999px; background: #f47b20; color: #fff; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; }
+.nybe-pp__desc { font-size: 1.45rem; line-height: 1.45; color: var(--bbb-muted, #4a5568); }
+.nybe-pp__price { grid-area: price; display: grid; justify-items: end; text-align: right; white-space: nowrap; font-size: 1.8rem; font-weight: 800; color: #c9420c; line-height: 1.2; }
+.nybe-pp__price .bbb-addon__every:not([hidden]) { font-size: 1.2rem; font-weight: 600; color: var(--bbb-muted, #4a5568); }
+.nybe-pp__foot {
+  grid-area: foot; display: flex; align-items: center; gap: 0.8rem; padding-top: 1.2rem; border-top: 0.1rem dashed #e4d6c2;
+  font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: var(--bbb-ink, #082d5c);
+}
+.nybe-pp__foot-icon { flex: none; width: 2rem; height: 2rem; color: var(--nybe-orange, #f47b20); }
+.nybe-pp .bbb-addon__input:focus-visible ~ .nybe-pp__check { outline: 0.2rem solid var(--bbb-ink, #082d5c); outline-offset: 0.2rem; }
+/* Narrow (phones, narrow sidebar column): check, logo and price on top, the text full width below */
+@container (max-width: 520px) {
+  .nybe-pp { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: 'check logo price' 'main main main' 'foot foot foot'; column-gap: 1.2rem; row-gap: 1.2rem; padding: 1.6rem; }
+  .nybe-pp__logo { width: 4.8rem; height: 4.8rem; }
+  .nybe-pp__logo img { height: 3rem; }
+  .nybe-pp__price { font-size: 1.7rem; }
+}
