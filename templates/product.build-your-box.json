@@ -54,7 +54,7 @@
           "settings": {
             "page2_text": "Customize your order with tasty add-ons and choose how often you'd like fresh bagels delivered.",
             "yourbox_sub": "[sleeves] sleeves × [per_sleeve] bagels ([total] total)",
-            "addons_tag": "Add to every box",
+            "addons_tag": "Add to your order",
             "once_note": "A single box, no subscription."
           }
         },
