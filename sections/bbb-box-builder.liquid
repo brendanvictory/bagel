@@ -453,7 +453,29 @@
                   {%- if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku -%}{%- continue -%}{%- endif -%}
                   {%- if promo_on and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
                   {%- assign av = a.selected_or_first_available_variant -%}
-                  {%- if av -%}
+                  {%- assign a_title_dc = a.title | downcase -%}
+                  {%- if av and a_title_dc contains 'priority' -%}
+                    {%- comment -%} Priority Packing: full-width card styled like the Subscribe and Save option {%- endcomment -%}
+                    {%- assign pp_desc = a.description | strip_html | strip -%}
+                    <li class="nybe-pp-li">
+                      <label class="nybe-pp">
+                        <input type="checkbox" class="bbb-addon__input" data-bbb-addon="{{ av.id }}" value="{{ av.id }}"{% unless av.available %} disabled{% endunless %}>
+                        <span class="bbb-addon__check nybe-pp__check" aria-hidden="true"></span>
+                        <span class="nybe-pp__logo" aria-hidden="true"><img src="{{ 'nybe-ups-logo.svg' | asset_url }}" width="40" height="48" alt="" loading="lazy"></span>
+                        <span class="nybe-pp__main">
+                          <span class="nybe-pp__title">
+                            <span class="nybe-pp__name">{{ a.title | escape }}</span>
+                            {%- if section.settings.priority_badge != blank %} <span class="nybe-pp__badge">{{ section.settings.priority_badge | escape }}</span>{%- endif -%}
+                          </span>
+                          {%- if pp_desc != blank -%}<span class="nybe-pp__desc">{{ pp_desc | escape }}</span>{%- endif -%}
+                        </span>
+                        <span class="nybe-pp__price">+{{ av.price | money }}<span class="bbb-addon__every" data-bbb-every hidden> every box</span></span>
+                        {%- if section.settings.priority_note != blank -%}
+                          <span class="nybe-pp__foot">{% render 'bbb-icon', name: 'package-check', size: 20, stroke: 2, class: 'nybe-pp__foot-icon' %}<span>{{ section.settings.priority_note | escape }}</span></span>
+                        {%- endif -%}
+                      </label>
+                    </li>
+                  {%- elsif av -%}
                     <li>
                       <label class="bbb-addon">
                         <input type="checkbox" class="bbb-addon__input" data-bbb-addon="{{ av.id }}" value="{{ av.id }}"{% if a.tags contains 'box-space' %} data-bbb-space{% endif %}{% unless av.available %} disabled{% endunless %}>
@@ -921,6 +943,8 @@
     { "type": "text", "id": "yourbox_title", "label": "Box summary title", "default": "Your dozen" },
     { "type": "text", "id": "step2_title", "label": "Add-ons title", "default": "Add-ons" },
     { "type": "text", "id": "step2_hint", "label": "Add-ons hint", "default": "Subscribers get add-ons in every box." },
+    { "type": "text", "id": "priority_badge", "label": "Priority Packing add-on: badge", "default": "Ships first" },
+    { "type": "text", "id": "priority_note", "label": "Priority Packing add-on: benefit line", "default": "Packed first on bake day, then out the door with UPS." },
     { "type": "text", "id": "step3_title", "label": "Order options title", "default": "Delivery plan" },
     { "type": "text", "id": "sub_label", "label": "Subscription label", "default": "Subscribe and Save" },
     { "type": "text", "id": "sub_note", "label": "Subscription note", "default": "Cancel, pause and adjust anytime.", "info": "Make sure the Shopify Subscriptions customer portal supports each action you list." },
