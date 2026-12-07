@@ -42,9 +42,12 @@
     if (changed) { data.at = now; try { window.localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* private mode */ } }
     if (!data.first && !data.last) return;
 
-    // Cart attributes (names chosen so Flow / reports can read them; empty values are left out)
+    // Cart attributes (names chosen so Flow / reports can read them). Every field is always sent: one this visit
+    // doesn't have is sent empty, which removes it from the cart, so a cart never mixes two visits (e.g. an email
+    // link's utm_* next to an older ad's fbclid).
     const attrs = {};
-    const put = (k, v) => { if (v) attrs[k] = cut(v); };
+    PARAMS.concat(['last_landing_page', 'last_campaign_visit', 'first_source', 'first_medium', 'first_campaign', 'first_landing_page', 'first_referrer', 'first_visit']).forEach((k) => (attrs[k] = ''));
+    const put = (k, v) => { attrs[k] = v ? cut(v) : ''; };
     if (data.last) {
       PARAMS.forEach((k) => put(k, data.last[k]));
       put('last_landing_page', data.last.landing);
