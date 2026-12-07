@@ -687,7 +687,12 @@
 .nybe-pp .bbb-addon__input:focus-visible ~ .nybe-pp__check { outline: 0.2rem solid var(--bbb-ink, #082d5c); outline-offset: 0.2rem; }
 /* Narrow (phones, narrow sidebar column): check, logo and price on top, the text full width below */
 @container (max-width: 520px) {
-  .nybe-pp { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'logo price' 'main main' 'foot foot'; column-gap: 1.2rem; row-gap: 1.2rem; padding: 1.6rem; }
+  /* row 1: logo | name with the badge under it | price; row 2: description; row 3: benefit line */
+  .nybe-pp { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'logo title price' 'desc desc desc' 'foot foot foot'; column-gap: 1.2rem; row-gap: 1.2rem; padding: 1.6rem; }
+  .nybe-pp__main { display: contents; }
+  .nybe-pp__title { grid-area: title; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .nybe-pp__desc { grid-area: desc; }
+  .nybe-pp__name { font-size: 1.7rem; }
   .nybe-pp__logo { width: 4.8rem; height: 4.8rem; }
   .nybe-pp__logo img { height: 3rem; }
   .nybe-pp__price { font-size: 1.7rem; }
