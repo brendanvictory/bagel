@@ -3,6 +3,7 @@ api_version = "2026-10"
 [[extensions]]
 name = "What happens next (Thank you)"
 handle = "thank-you-next-steps"
+uid = "06e8bd2e-12cb-9f92-9644-afc7d235d0671be870d7"
 type = "ui_extension"
 
 [[extensions.targeting]]
