@@ -22,8 +22,10 @@ function Row({ icon, title, children }) {
 
 export function NextSteps() {
   return (
-    <s-section heading="What happens next">
+    // White card like Shopify's own "Your order is confirmed" / "Order details" cards
+    <s-box background="base" border="base" borderRadius="large" padding="large">
       <s-stack gap="large">
+        <s-heading>What happens next</s-heading>
         <Row icon="delivery" title="Baked fresh, shipped Monday–Wednesday">
           <s-paragraph>
             Your bagels are baked and packed at our commissary on Long Island, NY. We only ship Monday through
@@ -32,19 +34,17 @@ export function NextSteps() {
         </Row>
 
         <Row icon="calendar" title="When your order ships">
-          <s-box border="base" borderRadius="base" padding="base">
-            <s-stack gap="small-300">
-              {SCHEDULE.map((r, i) => (
-                <s-stack key={r.ships} gap="small-300">
-                  {i > 0 && <s-divider />}
-                  <s-stack gap="none">
-                    <s-text type="strong">Ships {r.ships}</s-text>
-                    <s-text color="subdued">If ordered {r.ordered}</s-text>
-                  </s-stack>
+          {/* each ship day on its own light-gray tile (the same surface as "Save my information") */}
+          <s-stack gap="small-300">
+            {SCHEDULE.map((r) => (
+              <s-box key={r.ships} background="subdued" borderRadius="base" padding="base">
+                <s-stack gap="none">
+                  <s-text type="strong">Ships {r.ships}</s-text>
+                  <s-text color="subdued">If ordered {r.ordered}</s-text>
                 </s-stack>
-              ))}
-            </s-stack>
-          </s-box>
+              </s-box>
+            ))}
+          </s-stack>
           <s-text color="subdued">All times Eastern.</s-text>
         </Row>
 
@@ -67,6 +67,6 @@ export function NextSteps() {
           Questions about your order? Email <s-link href="mailto:help@nybagelexpress.com">help@nybagelexpress.com</s-link>.
         </s-paragraph>
       </s-stack>
-    </s-section>
+    </s-box>
   );
 }
