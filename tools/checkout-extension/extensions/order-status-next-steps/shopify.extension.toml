@@ -3,6 +3,7 @@ api_version = "2026-10"
 [[extensions]]
 name = "What happens next (Order status)"
 handle = "order-status-next-steps"
+uid = "0d29def4-c7d5-cf8e-154e-4fadc9f7c63253ce8649"
 type = "ui_extension"
 
 [[extensions.targeting]]
