@@ -1,0 +1,10 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "What happens next (Order status)"
+handle = "order-status-next-steps"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/OrderStatus.jsx"
+target = "customer-account.order-status.block.render"
