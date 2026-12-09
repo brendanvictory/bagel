@@ -1,0 +1,11 @@
+# Filled in by `npm run link` (Shopify CLI): it creates or picks the app and writes client_id here.
+client_id = ""
+name = "NYBE Checkout"
+application_url = "https://shopify.dev/apps/default-app-home"
+embedded = true
+
+[access_scopes]
+scopes = ""
+
+[build]
+include_config_on_deploy = true
