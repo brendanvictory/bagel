@@ -1,11 +1,19 @@
-# Filled in by `npm run link` (Shopify CLI): it creates or picks the app and writes client_id here.
-client_id = ""
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "2ba751021047b7c85640c990e3a1d886"
 name = "NYBE Checkout"
 application_url = "https://shopify.dev/apps/default-app-home"
 embedded = true
 
 [access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = ""
 
 [build]
-include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2027-01"
+
+[auth]
+redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
