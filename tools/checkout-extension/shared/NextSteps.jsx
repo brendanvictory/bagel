@@ -22,8 +22,9 @@ function Row({ icon, title, children }) {
 
 export function NextSteps() {
   return (
-    // White card like Shopify's own "Your order is confirmed" / "Order details" cards
-    <s-box background="base" border="base" borderRadius="large" padding="large">
+    // Outlined card with no fill: apps can only use the checkout's own colour shades (cream here), not the white
+    // of Shopify's built-in cards, so the block sits on the page colour instead of a mismatched fill.
+    <s-box background="transparent" border="base" borderRadius="large" padding="large">
       <s-stack gap="large">
         <s-heading>What happens next</s-heading>
         <Row icon="delivery" title="Baked fresh, shipped Monday–Wednesday">
@@ -34,10 +35,10 @@ export function NextSteps() {
         </Row>
 
         <Row icon="calendar" title="When your order ships">
-          {/* each ship day on its own light-gray tile (the same surface as "Save my information") */}
+          {/* each ship day on its own outlined tile */}
           <s-stack gap="small-300">
             {SCHEDULE.map((r) => (
-              <s-box key={r.ships} background="subdued" borderRadius="base" padding="base">
+              <s-box key={r.ships} background="transparent" border="base" borderRadius="base" padding="base">
                 <s-stack gap="none">
                   <s-text type="strong">Ships {r.ships}</s-text>
                   <s-text color="subdued">If ordered {r.ordered}</s-text>
