@@ -124,22 +124,25 @@
     .pl-sheet tbody tr:nth-child(odd) td { background: #F3F5F9; }
     .pl-sheet tr.pl-extra td { background: #FFF2E1 !important; font-weight: 800; }
     .pl-sheet .pl-foot { margin-top: 18px; font-size: 12px; color: #5f6b7a; text-align: center; }
-    .pl-sheet .pl-warn { margin-top: 14px; padding: 10px 14px; border: 2px solid #b3362d; color: #b3362d; font-size: 13px; font-weight: 700; }
+    .pl-warn { margin-top: 14px; padding: 10px 14px; border: 2px solid #b3362d; color: #b3362d; font-size: 13px; font-weight: 700; }
   `;
+  const EXTRA_NAMES = { 'BBB-PRIORITY': 'Priority Packing' };
+  function warnHtml(sum) {
+    return sum.mismatch.length ? `<div class="pl-warn">Check before baking: the boxes' sleeve choices don't match the flavor lines (${esc(sum.mismatch.join('; '))}). The sheet uses the flavor lines. This note shows here only and doesn't print.</div>` : '';
+  }
   function sheetHtml(sum, meta) {
     const logo = ($('img.brandlogo') || {}).src || '';
     const rows = sum.rows.map(([f, q]) => `<tr><td>${esc(f)}</td><td>${q}</td></tr>`).join('');
     const extra = [sum.minis ? `<tr class="pl-extra"><td>Minis</td><td>${sum.minis}</td></tr>` : '',
       sum.chips ? `<tr class="pl-extra"><td>Bagel chips (bags)</td><td>${sum.chips}</td></tr>` : '',
-      ...sum.other.map(([n, q]) => `<tr class="pl-extra"><td>${esc(n)}</td><td>${q}</td></tr>`)].join('');
+      ...sum.other.map(([n, q]) => `<tr class="pl-extra"><td>${esc(EXTRA_NAMES[n] || n)}</td><td>${q}</td></tr>`)].join('');
     const total = sum.rows.reduce((a, [, q]) => a + q, 0);
     const foot = [`${total} bagels`, `${sum.boxes} box${sum.boxes === 1 ? '' : 'es'}`, `${meta.orders} order${meta.orders === 1 ? '' : 's'}`,
       meta.printed ? `ShipStation list printed ${esc(meta.printed)}` : ''].filter(Boolean).join(' · ');
-    const warn = sum.mismatch.length ? `<div class="pl-warn">Check before baking: the boxes' sleeve choices don't match the flavor lines (${esc(sum.mismatch.join('; '))}).</div>` : '';
     return `<div class="pl-sheet">${logo ? `<img class="pl-logo" src="${logo}" alt="New York Bagel Express">` : ''}
       <h1>Pick List</h1><p class="pl-ship">Ship date: <span>${esc(longDate(meta.shipDate))}</span></p>
       <table><thead><tr><th>Bagel flavor</th><th>Count</th></tr></thead><tbody>${rows || '<tr><td colspan="2">No bagels found on this pick list.</td></tr>'}${extra}</tbody></table>
-      ${warn}<p class="pl-foot">${foot}</p></div>`;
+      <p class="pl-foot">${foot}</p></div>`;
   }
 
   // ---------- the dashboard section ----------
@@ -176,6 +179,7 @@
           <input type="file" id="plFile" accept="application/pdf,.pdf" hidden>
         </div>
         <p class="pl-msg" id="plMsg"></p>
+        <div id="plWarn"></div>
         <div class="pl-preview" id="plPreview" hidden></div>
         <div class="pl-actions" id="plActions" hidden><button class="btn" id="plPrint">Print pick list</button></div>
       </div>`;
@@ -183,7 +187,7 @@
 
     const date = $('#plDate'); date.value = defaultShipDate();
     let last = null;
-    const render = () => { if (!last) return; $('#plPreview').innerHTML = sheetHtml(last.sum, { ...last.meta, shipDate: date.value || defaultShipDate() }); };
+    const render = () => { if (!last) return; $('#plWarn').innerHTML = warnHtml(last.sum); $('#plPreview').innerHTML = sheetHtml(last.sum, { ...last.meta, shipDate: date.value || defaultShipDate() }); };
     date.addEventListener('change', render);
     const msg = (t, err) => { const m = $('#plMsg'); m.textContent = t; m.classList.toggle('err', !!err); };
     async function handle(file) {
@@ -192,7 +196,7 @@
       msg('Reading ' + file.name + '…');
       try {
         const parsed = await parsePickList(await file.arrayBuffer());
-        if (!parsed.items.length) { last = null; $('#plPreview').hidden = true; $('#plActions').hidden = true; return msg('No items found. Is this the ShipStation pick list (Print → Pick List)?', true); }
+        if (!parsed.items.length) { last = null; $('#plWarn').innerHTML = ''; $('#plPreview').hidden = true; $('#plActions').hidden = true; return msg('No items found. Is this the ShipStation pick list (Print → Pick List)?', true); }
         const sum = summarize(parsed);
         last = { sum, meta: { orders: parsed.orders.length, printed: parsed.printed } };
         render(); $('#plPreview').hidden = false; $('#plActions').hidden = false;
@@ -217,6 +221,6 @@
       const img = d.querySelector('img'); if (img && !img.complete) { img.onload = go; img.onerror = go; } else setTimeout(go, 50);
     });
   }
-  window.NYBE_PICKLIST = { parsePickList, summarize, sheetHtml }; // for testing
+  window.NYBE_PICKLIST = { parsePickList, summarize, sheetHtml, warnHtml }; // for testing
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install();
 })();
