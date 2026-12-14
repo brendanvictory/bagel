@@ -113,6 +113,19 @@
   // Per-box shipping shown in the summary (display only; Shopify's shipping profile sets the real charge)
   const shipPerBox = () => (cfg.shipping && cfg.shipping.perBox ? Number(cfg.shipping.perBox) : 0);
   const promoOn = () => !!(cfg.promo && cfg.promo.variantId && cfg.promo.code);
+  // The cart keeps discount codes from earlier visits. Another page's free-item code (FREEMINIS, FREESPREADER, …)
+  // would take this box as its "buy" item and leave this page's free item charged, so drop other FREE* codes and
+  // keep everything else (e.g. FINAL10 from a text message).
+  async function useOnlyThisPromo(code) {
+    try {
+      const cart = await fetch(cfg.cartJsUrl || '/cart.js', { headers: { Accept: 'application/json' } }).then((r) => r.json());
+      const keep = (cart.discount_codes || []).map((d) => d.code).filter((c) => c && !/^FREE/i.test(c) && c.toUpperCase() !== code.toUpperCase());
+      await fetch(cfg.cartUpdateUrl || '/cart/update.js', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ discount: [code, ...keep].join(',') }),
+      });
+    } catch (e) { /* the /discount/ redirect below still applies this page's code */ }
+  }
 
   // ---------- lead step ----------
   const LEAD_KEY = 'bbb_lead_v1';
@@ -811,6 +824,7 @@
       }
       document.dispatchEvent(new CustomEvent('bbb:box-added', { detail: { boxId, sleeves: state.sleeves.slice(), option: state.option } }));
       const dest = cfg.after === 'cart' ? cfg.cartUrl : '/checkout';
+      if (promoOn()) await useOnlyThisPromo(cfg.promo.code);
       window.location.href = promoOn() ? `/discount/${encodeURIComponent(cfg.promo.code)}?redirect=${encodeURIComponent(dest)}` : dest;
     } catch (err) {
       showError(2, err.message || cfg.labels.failed);
