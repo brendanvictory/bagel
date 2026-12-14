@@ -28,6 +28,11 @@
   if promo != blank and section.settings.promo_code != blank and promo_v.available
     assign promo_on = true
   endif
+  # A free item that takes the box's snack spot (minis) hides the other box-space add-ons; one that doesn't (the spreader) leaves them
+  assign promo_space = false
+  if promo_on and promo.tags contains 'box-space'
+    assign promo_space = true
+  endif
 
   # Lead step (delivery check) between page 1 and page 2; skipped for signed-in customers
   assign lead_on = section.settings.lead_enabled
@@ -59,14 +64,18 @@
   assign total_bagels = sleeves | times: per_sleeve
   assign flavors = bp.metafields.custom.flavors.value
   assign addons = bp.metafields.custom.addons.value
-  # Box-space add-ons (tag "box-space": minis, chips): only one fits in a box, and none on promo pages (the free item fills the spot)
+  # A landing page can show its own add-on list instead of the product's (section setting "Add-ons on this page")
+  if section.settings.addons_override != blank and section.settings.addons_override.count > 0
+    assign addons = section.settings.addons_override
+  endif
+  # Box-space add-ons (tag "box-space": minis, chips): only one fits in a box, and none when the free item is itself box-space
   assign addons_shown = 0
   assign space_shown = 0
   for a in addons
     if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku
       continue
     endif
-    if promo_on and a.tags contains 'box-space'
+    if promo_space and a.tags contains 'box-space'
       continue
     endif
     assign addons_shown = addons_shown | plus: 1
@@ -193,7 +202,7 @@
           -%}
           <p class="bbb-promo__text">
             <span class="bbb-promo__line1"><span class="bbb-promo__tag">Free</span> <strong>{{ promo_name | escape }}</strong></span>
-            <span class="bbb-promo__line2">On us with this box. Fresh-baked and packed right in.</span>
+            <span class="bbb-promo__line2">{{ section.settings.promo_line2 | default: "On us with this box. Fresh-baked and packed right in." | escape }}</span>
             {%- if promo.price > 0 -%}<span class="bbb-promo__reg">{% render 'bbb-icon', name: 'gift', size: 18, stroke: 2, class: 'bbb-promo__reg-icon' %}<span class="bbb-promo__reg-amt">{{ promo.price | money }}</span><span class="bbb-promo__reg-note">value</span></span>{%- endif -%}
           </p>
         </div>
@@ -451,7 +460,7 @@
               <ul class="bbb-addons" role="list">
                 {%- for a in addons -%}
                   {%- if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku -%}{%- continue -%}{%- endif -%}
-                  {%- if promo_on and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
+                  {%- if promo_space and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
                   {%- assign av = a.selected_or_first_available_variant -%}
                   {%- assign a_title_dc = a.title | downcase -%}
                   {%- if av and a_title_dc contains 'priority' -%}
@@ -809,7 +818,7 @@
           {%- assign printed = false -%}
           {%- for a in addons -%}
             {%- if promo_on and a.id == promo.id or promo_on and a.selected_or_first_available_variant.sku != blank and a.selected_or_first_available_variant.sku == promo_v.sku -%}{%- continue -%}{%- endif -%}
-                  {%- if promo_on and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
+                  {%- if promo_space and a.tags contains 'box-space' -%}{%- continue -%}{%- endif -%}
             {%- assign av = a.selected_or_first_available_variant -%}
             {%- if printed -%},{%- endif -%}
             {%- assign printed = true -%}
@@ -937,6 +946,8 @@
     { "type": "product", "id": "promo_product", "label": "Free item", "info": "One unit is added free with the box as a one-time item. Only active when a discount code is set." },
     { "type": "text", "id": "promo_code", "label": "Discount code", "info": "A Buy X Get Y code in Shopify admin → Discounts that makes the free item $0. Applied automatically at checkout." },
     { "type": "text", "id": "promo_note", "label": "Page 2 note", "default": "Ships with your first box." },
+    { "type": "text", "id": "promo_line2", "label": "Banner line under the free item", "default": "On us with this box. Fresh-baked and packed right in." },
+    { "type": "product_list", "id": "addons_override", "label": "Add-ons on this page", "limit": 6, "info": "Optional. Replaces the box product's add-on list on this page only. Use products in the same shipping profile as the box." },
     { "type": "header", "content": "Page 2 — add-ons, plan, pricing" },
     { "type": "text", "id": "back_label", "label": "Back link", "default": "Edit flavors" },
     { "type": "text", "id": "page2_heading", "label": "Heading", "default": "Finish your order" },

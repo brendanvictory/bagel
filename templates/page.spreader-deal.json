@@ -1,0 +1,396 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "bbb-hero",
+      "blocks": {
+        "c_baked": {
+          "type": "chip",
+          "settings": {
+            "text": "Freshly Baked in New York",
+            "icon": "chef-hat"
+          }
+        },
+        "c2": {
+          "type": "chip",
+          "settings": {
+            "text": "2-day shipping",
+            "icon": "truck"
+          }
+        },
+        "c3": {
+          "type": "chip",
+          "settings": {
+            "text": "Free bagel spreader",
+            "icon": "gift"
+          }
+        }
+      },
+      "block_order": [
+        "c_baked",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "layout": "background",
+        "text_align": "left",
+        "eyebrow": "The New York dozen",
+        "heading": "Real NY bagels. Real low price.",
+        "heading_accent": "+ a free bagel spreader.",
+        "heading_tag": "h1",
+        "subheading": "<p>Get a dozen hand-rolled, kettle-boiled New York bagels, plus a free New York Bagel Express bagel spreader in your first box.</p>",
+        "price_product": "dozen-deal",
+        "show_price": false,
+        "cta_label": "Build my dozen",
+        "cta_link": "/pages/spreader-deal#build",
+        "cta2_label": "",
+        "cta2_link": "",
+        "use_bundled_photo": true,
+        "overlay_opacity": 0,
+        "height": "medium",
+        "show_logo_art": true,
+        "color_scheme": "scheme-5",
+        "spray": false,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "sticky_cta": true,
+        "sticky_color_scheme": "scheme-1"
+      }
+    },
+    "deal": {
+      "type": "bbb-how-it-works",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Pick your bagels",
+            "text": "<p>4 sleeves of 3. Mix up to 4 flavors.</p>",
+            "icon": "bagel"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "We bake & pack",
+            "text": "<p>Fresh, to order, in New York. Your free spreader goes in the box.</p>",
+            "icon": "package"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Shipped to you",
+            "text": "<p>2-day guaranteed delivery, nationwide.</p>",
+            "icon": "truck"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Your dozen in 3 easy steps",
+        "text": "",
+        "anchor": "how",
+        "cta_label": "",
+        "cta_link": "",
+        "color_scheme": "scheme-2",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "builder": {
+      "type": "bbb-box-builder",
+      "blocks": {
+        "review_UfW93L": {
+          "type": "review",
+          "settings": {
+            "title": "My new favorite breakfast!",
+            "quote": "Everything about these bagels is fantastic. Great texture, amazing flavor, and so many options to choose from. My family loved them, and the delivery made everything super convenient. Already planning my next box!",
+            "name": "Jennifer L.",
+            "rating": 5,
+            "photo": "shopify://shop_images/testimonial_jennifer_l.jpg",
+            "verified": false
+          }
+        },
+        "review_MNMgPt": {
+          "type": "review",
+          "settings": {
+            "title": "Finally, real New York bagels delivered!",
+            "quote": "I grew up in New York and have struggled to find bagels that taste like home. These brought back so many memories. They arrived fresh, were easy to freeze, and tasted amazing toasted. Highly recommend!",
+            "name": "Michael R.",
+            "rating": 5,
+            "photo": "shopify://shop_images/testimonial_michael_r.jpg",
+            "verified": false
+          }
+        },
+        "review_7gEATC": {
+          "type": "review",
+          "settings": {
+            "title": "Best bagels outside of New York!",
+            "quote": "These are exactly what I've been missing! Fresh, chewy, full of flavor, and absolutely delicious. The Everything and Sesame bagels are incredible. I'll definitely be ordering again!",
+            "name": "Sarah M.",
+            "rating": 5,
+            "photo": "shopify://shop_images/testimonial_sarah_m.jpg",
+            "verified": false
+          }
+        },
+        "copy": {
+          "type": "copy",
+          "settings": {
+            "page2_text": "Customize your order with tasty add-ons and choose how often you'd like fresh bagels delivered.",
+            "yourbox_sub": "[sleeves] sleeves × [per_sleeve] bagels ([total] total)",
+            "addons_tag": "Add to your order",
+            "once_note": "A single box, no subscription."
+          }
+        },
+        "fhead": {
+          "type": "flavors_head",
+          "settings": {
+            "eyebrow": "Our bagels",
+            "heading": "Choose your flavors",
+            "text": "Hand-rolled, kettle-boiled, and baked the New York way."
+          }
+        },
+        "b_auth": {
+          "type": "p1_benefit",
+          "settings": {
+            "icon": "star",
+            "title": "Authentic NY Bagels",
+            "text": "Baked the traditional way."
+          }
+        },
+        "b_fresh": {
+          "type": "p1_benefit",
+          "settings": {
+            "icon": "package",
+            "title": "Always Fresh",
+            "text": "Baked to order, never frozen."
+          }
+        },
+        "b_fast": {
+          "type": "p1_benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast Nationwide Shipping",
+            "text": "Get fresh bagels at your door."
+          }
+        },
+        "ship": {
+          "type": "shipping",
+          "settings": {
+            "amount": "14.95",
+            "bar_text": "+$14.95 shipping per box"
+          }
+        },
+        "b_ship": {
+          "type": "p2_benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "UPS 2-Day Delivery",
+            "text": "Shipped nationwide from Long Island, NY."
+          }
+        },
+        "b_flex": {
+          "type": "p2_benefit",
+          "settings": {
+            "icon": "calendar",
+            "title": "Flexible Subscription",
+            "text": "Change, pause or cancel anytime."
+          }
+        },
+        "b_sat": {
+          "type": "p2_benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "100% Satisfaction",
+            "text": "Love it or your money back."
+          }
+        }
+      },
+      "block_order": [
+        "review_UfW93L",
+        "review_MNMgPt",
+        "review_7gEATC",
+        "copy",
+        "fhead",
+        "b_auth",
+        "b_fresh",
+        "b_fast",
+        "ship",
+        "b_ship",
+        "b_flex",
+        "b_sat"
+      ],
+      "settings": {
+        "product": "dozen-deal",
+        "heading_tag": "h2",
+        "anchor": "build",
+        "nav1": "Pick Flavors",
+        "nav2": "Pricing",
+        "eyebrow": "Build your box",
+        "heading": "Pick your [sleeves] sleeves",
+        "subheading": "Each sleeve holds [per_sleeve] bagels of one flavor. Choose up to [sleeves] flavors ([total] bagels total).",
+        "tray_hint": "Each sleeve holds [per_sleeve] bagels of one flavor. Choose up to [sleeves] flavors for your box ([total] bagels total).",
+        "progress_label": "[n] of [total] sleeves selected",
+        "next_label": "Next",
+        "bar_next_label": "Next",
+        "error_need_more": "Pick [remaining] more sleeve(s) to fill your box.",
+        "lead_enabled": true,
+        "lead_source": "dozen-deal",
+        "lead_heading": "Let's make sure we deliver to your ZIP code",
+        "lead_text": "Enter your ZIP to check delivery, and we'll save your box so you can pick up where you left off.",
+        "lead_button": "Check delivery",
+        "lead_sms_text": "Text me offers from New York Bagel Express. I agree to receive recurring automated marketing texts at the number above. Consent isn't required to buy. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
+        "lead_disclosure": "<p>By continuing you agree to get emails from New York Bagel Express about your box and offers. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>",
+        "promo_product": "bagel-spreader",
+        "parts_product": "bagels-1",
+        "promo_line2": "On us with this box. Packed right in with your bagels.",
+        "addons_override": ["priority-packing-1", "mini-bagels-7"],
+        "promo_code": "FREESPREADER",
+        "promo_note": "Ships with your first box. Added automatically at checkout.",
+        "back_label": "Edit flavors",
+        "page2_heading": "Add-ons & Plan",
+        "yourbox_title": "Your dozen",
+        "step2_title": "Add-ons",
+        "step2_hint": "Make your box even better with these fan favorites.",
+        "step3_title": "Delivery plan",
+        "sub_label": "Subscribe and Save",
+        "sub_note": "Cancel, pause and adjust anytime.",
+        "once_label": "One-time purchase",
+        "default_option": "none",
+        "error_choose_option": "Choose Subscribe and Save or a one-time purchase.",
+        "shipping_note": "2-Day Guaranteed Delivery",
+        "shipping_icon": "ups",
+        "reviews_heading": "Loved by Bagel Lovers",
+        "add_label": "Checkout",
+        "bar_label": "Checkout",
+        "after_add": "checkout",
+        "disclosure": "<p>Renews automatically [frequency] at [items] plus [shipping] shipping per box until you cancel. Cancel anytime in your account before your next renewal. <a href=\"/policies/terms-of-service\">Subscription terms</a>.</p>",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "about": {
+      "type": "bbb-about",
+      "blocks": {
+        "a1": {
+          "type": "stat",
+          "settings": {
+            "value": "30+",
+            "label": "Years in the NY bagel business"
+          }
+        },
+        "a2": {
+          "type": "stat",
+          "settings": {
+            "value": "28",
+            "label": "Retail locations"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2"
+      ],
+      "settings": {
+        "layout": "card",
+        "card_product": "build-your-box",
+        "eyebrow": "Who's baking",
+        "heading": "New York bagel people.",
+        "heading_accent": "",
+        "text": "<p>We've been in the bagel business in New York for over 30 years and run 28 retail locations. Every bagel is hand-rolled and shipped from our Long Island commissary the day it's baked.</p>",
+        "use_bundled_photo": true,
+        "bundled_photo": "scatter",
+        "image_alt": "An assortment of bagels on a white background",
+        "cta_label": "Build my box",
+        "cta_link": "/pages/spreader-deal#build",
+        "anchor": "about",
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "faq": {
+      "type": "bbb-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How does the box work?",
+            "answer": "<p>Every dozen is 4 sleeves of 3 bagels. Pick a flavor for each sleeve — up to 4 flavors, or the same flavor in every sleeve.</p>"
+          }
+        },
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Shipping is $14.95 per box, shown before you check out and added at checkout. Subscribers pay the same $14.95 per box on each delivery.</p>"
+          }
+        },
+        "qs": {
+          "type": "question",
+          "settings": {
+            "question": "How does the subscription work?",
+            "answer": "<p>Subscribe and save $4 on every box, delivered every 4 weeks. Shipping is $14.95 per box on each delivery. Your free spreader ships with your first box. Cancel, pause or adjust anytime in your account.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship, and how fast?",
+            "answer": "<p>We ship from our commissary on Long Island, NY, and only ship Monday through Wednesday. If you place an order Wednesday through Sunday, it ships fresh the following Monday. We ship to the lower 48 states and Washington, DC — we can't ship to Alaska, Hawaii, US territories, APO/FPO addresses or outside the US.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store my bagels?",
+            "answer": "<p>We don't use preservatives. Once your bagels are delivered, eat them within 24 hours and freeze what you don't eat. When you're ready, microwave for 30 seconds, toast and enjoy.</p>"
+          }
+        },
+        "qm": {
+          "type": "question",
+          "settings": {
+            "question": "How do I get the free bagel spreader?",
+            "answer": "<p>Build your dozen on this page and check out. A New York Bagel Express bagel spreader is added to your box and the discount is applied at checkout automatically. One free spreader per order, one per customer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "qm",
+        "q0",
+        "qs",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "Good to know",
+        "layout": "strip",
+        "show_bridge": true,
+        "schema": false,
+        "color_scheme": "scheme-2",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "builder",
+    "deal",
+    "about",
+    "faq"
+  ]
+}
