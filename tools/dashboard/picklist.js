@@ -126,7 +126,7 @@
     .pl-sheet .pl-foot { margin-top: 18px; font-size: 12px; color: #5f6b7a; text-align: center; }
     .pl-warn { margin-top: 14px; padding: 10px 14px; border: 2px solid #b3362d; color: #b3362d; font-size: 13px; font-weight: 700; }
   `;
-  const EXTRA_NAMES = { 'BBB-PRIORITY': 'Priority Packing' };
+  const EXTRA_NAMES = { 'BBB-PRIORITY': 'Priority Packing', 'BBB-SPREADER': 'Bagel Spreaders' };
   function warnHtml(sum) {
     return sum.mismatch.length ? `<div class="pl-warn">Check before baking: the boxes' sleeve choices don't match the flavor lines (${esc(sum.mismatch.join('; '))}). The sheet uses the flavor lines. This note shows here only and doesn't print.</div>` : '';
   }
