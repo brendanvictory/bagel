@@ -102,12 +102,12 @@ const ok = (cond, msg) => { if (cond) { pass++; console.log('  PASS', msg); } el
   ok((await p.textContent('.bbb-option__was')).trim() === '$45.95', 'one-time price shown struck through');
   await p.$eval('[data-bbb-addon="1001"]', (e) => { if (!e.checked) e.click(); });
   ok((await total()) === '$49.90', 'with Mini Bagels $49.90');
-  ok(await p.isVisible('[data-bbb-addon="1001"] ~ .bbb-addon__text .bbb-addon__every') || await p.isVisible('.bbb-addon__every'), '"every box" shown on add-ons when subscribing');
+  ok((await p.$$('.bbb-addon__every')).length === 0, 'no "every box" on add-ons (add-ons are first box only)');
   const totalsText = await p.textContent('[data-bbb-totals]');
   ok((await p.textContent('[data-bbb-ship-amt]')).trim() === 'Free' && !totalsText.includes('Shipping'), 'free shipping shown once, in the shipping card (not repeated as a summary row)');
   ok( totalsText.includes('(every 4 weeks)') && !totalsText.includes('every every'), 'summary lists box (every 4 weeks) and add-on');
   const disc = await p.textContent('[data-bbb-disclosure]');
-  ok(await p.isVisible('[data-bbb-disclosure]') && disc.includes('Renews automatically every 4 weeks at $49.90'), 'renewal disclosure with live price');
+  ok(await p.isVisible('[data-bbb-disclosure]') && disc.includes('Renews automatically every 4 weeks at $39.95'), 'renewal disclosure quotes the box only ($39.95, add-ons are first box only)');
   await p.$eval('[data-bbb-option][value="once"]', (e) => e.click());
   ok((await total()) === '$55.90' && !(await p.isVisible('[data-bbb-disclosure]')), 'one-time $45.95 + $9.95 = $55.90, no renewal note');
   ok((await p.textContent('.bbb-bar__total')).trim() === '$55.90', 'mobile bar shows total on page 2');
@@ -150,7 +150,7 @@ const ok = (cond, msg) => { if (cond) { pass++; console.log('  PASS', msg); } el
   ok(items[0].id === 67907099787506 && items[0].selling_plan === 690001, 'box line: variant + $6-off plan');
   ok(['Sleeve 1', 'Sleeve 2', 'Sleeve 3', 'Sleeve 4'].map((k) => items[0].properties[k]).join('|') === 'Everything|Everything|Plain|Sesame' && !('Sleeve 5' in items[0].properties), 'box line: Sleeve 1–4 in order, no Sleeve 5');
   ok(items.slice(1).filter((i) => !(i.id >= 3000 && i.id < 3100)).every((i) => i.properties._box_id === items[0].properties._box_id), 'add-ons linked by _box_id');
-  ok(items[4].selling_plan === 690002 && items[5].selling_plan === 690002 && [1001, 1002].every((id) => items.some((i) => i.id === id)), 'add-ons on the 4-week no-discount plan (recur)');
+  ok([1001, 1002].every((id) => items.some((i) => i.id === id && !i.selling_plan)), 'add-ons are one-time (no selling plan) even though they have one');
   ok(new URL(p.url()).pathname === '/checkout', 'lands on Shopify checkout');
 
   console.log('9. Option required');
