@@ -151,6 +151,7 @@
         "lead_sms_text": "Text me offers from New York Bagel Express. I agree to receive recurring automated marketing texts at the number above. Consent isn't required to buy. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
         "lead_disclosure": "<p>By continuing you agree to get emails from New York Bagel Express about your box and offers. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>",
         "promo_product": "",
+        "addons_override": ["mini-bagels-6", "bagel-chips", "bagel-spreader", "priority-packing"],
         "parts_product": "bagels",
         "promo_code": "",
         "promo_note": "Ships with your first box.",

@@ -123,6 +123,7 @@
         "lead_source": "free-minis",
         "lead_text": "Enter your ZIP to check delivery. We'll hold your box and your free minis.",
         "promo_product": "mini-bagels-6",
+        "addons_override": ["mini-bagels-6", "bagel-chips", "bagel-spreader", "priority-packing"],
         "parts_product": "bagels",
         "promo_code": "FREEMINIS",
         "promo_note": "Ships with your first box. Added automatically at checkout.",
