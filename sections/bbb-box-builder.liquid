@@ -485,7 +485,10 @@
                       </label>
                     </li>
                   {%- elsif av -%}
-                    <li>
+                    {%- comment -%} Spreader (or any add-on tagged "addon-wide"): full-width card, bigger photo, full description {%- endcomment -%}
+                    {%- assign a_wide = false -%}
+                    {%- if a_title_dc contains 'spreader' or a.tags contains 'addon-wide' -%}{%- assign a_wide = true -%}{%- endif -%}
+                    <li{% if a_wide %} class="nybe-addon-wide"{% endif %}>
                       <label class="bbb-addon">
                         <input type="checkbox" class="bbb-addon__input" data-bbb-addon="{{ av.id }}" value="{{ av.id }}"{% if a.tags contains 'box-space' %} data-bbb-space{% endif %}{% unless av.available %} disabled{% endunless %}>
                         <span class="bbb-addon__media" aria-hidden="true">
@@ -505,9 +508,13 @@
                               assign a_name = a_qty | append: ' ' | append: a_parts.first
                             endif
                           -%}
-                          <span class="bbb-addon__name">{{ a_name | escape }}</span>
+                          {%- if a_wide and section.settings.wide_badge != blank -%}
+                            <span class="bbb-addon__name nybe-addon__title"><span>{{ a_name | escape }}</span> <span class="nybe-pp__badge">{{ section.settings.wide_badge | escape }}</span></span>
+                          {%- else -%}
+                            <span class="bbb-addon__name">{{ a_name | escape }}</span>
+                          {%- endif -%}
                           {%- assign a_desc = a.description | strip_html | strip -%}
-                          {%- if a_desc != blank -%}<span class="nybe-addon__desc">{{ a_desc | truncatewords: 12 | escape }}</span>{%- endif -%}
+                          {%- if a_desc != blank -%}<span class="nybe-addon__desc">{% if a_wide %}{{ a_desc | truncatewords: 40 | escape }}{% else %}{{ a_desc | truncatewords: 12 | escape }}{% endif %}</span>{%- endif -%}
                           <span class="bbb-addon__price">+{{ av.price | money }}<span class="bbb-addon__every" data-bbb-every hidden> every box</span></span>
                         </span>
                         <span class="bbb-addon__check" aria-hidden="true"></span>
@@ -955,6 +962,7 @@
     { "type": "text", "id": "step2_title", "label": "Add-ons title", "default": "Add-ons" },
     { "type": "text", "id": "step2_hint", "label": "Add-ons hint", "default": "Subscribers get add-ons in every box." },
     { "type": "text", "id": "priority_badge", "label": "Priority Packing add-on: badge", "default": "Ships first" },
+    { "type": "text", "id": "wide_badge", "label": "Spreader add-on: badge", "default": "Limited offer" },
     { "type": "text", "id": "priority_note", "label": "Priority Packing add-on: benefit line", "default": "Packed first on bake day, then out the door with UPS." },
     { "type": "text", "id": "step3_title", "label": "Order options title", "default": "Delivery plan" },
     { "type": "text", "id": "sub_label", "label": "Subscription label", "default": "Subscribe and Save" },
