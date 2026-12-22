@@ -697,3 +697,28 @@
   .nybe-pp__logo img { height: 3rem; }
   .nybe-pp__price { font-size: 1.7rem; }
 }
+
+/* Wide add-on (spreader, or any add-on tagged "addon-wide"): full row, bigger photo, full title and description */
+.bbb-addons > li.nybe-addon-wide { grid-column: 1 / -1; }
+.bbb-addons .nybe-addon-wide .bbb-addon { grid-template-columns: 9.2rem minmax(0, 1fr) auto; }
+.bbb-addons .nybe-addon-wide .bbb-addon__media { width: 9.2rem; height: 9.2rem; }
+.bbb-addons .nybe-addon-wide .bbb-addon__img { max-width: 9.2rem; max-height: 9.2rem; }
+.bbb-addons .nybe-addon-wide .bbb-addon__name { white-space: normal; overflow: visible; }
+@media screen and (max-width: 749px) {
+  /* phones: photo | name | price on top, description across the full card below */
+  .bbb-addons .nybe-addon-wide .bbb-addon { grid-template-areas: 'media name price' 'note note note'; row-gap: 1rem; }
+  .bbb-addons .nybe-addon-wide .bbb-addon__name { align-self: center; }
+  .bbb-addons .nybe-addon-wide .nybe-addon__desc { font-size: 1.4rem; line-height: 1.45; }
+}
+@media screen and (min-width: 750px) {
+  .bbb-addons .nybe-addon-wide .bbb-addon { grid-template-columns: 11.2rem minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 1.8rem; }
+  .bbb-addons .nybe-addon-wide .bbb-addon__media { width: 11.2rem; height: 11.2rem; }
+  .bbb-addons .nybe-addon-wide .bbb-addon__img { max-width: 11.2rem; max-height: 11.2rem; }
+  .bbb-addons .nybe-addon-wide .bbb-addon__name { align-self: end; padding-top: 0; }
+  .bbb-addons .nybe-addon-wide .nybe-addon__desc { align-self: start; font-size: 1.4rem; max-width: 52rem; }
+}
+/* Spreader badge ("Limited offer"): same pill as "Ships first"; beside the name, above it on phones */
+.bbb-addons .nybe-addon__title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+@media screen and (max-width: 749px) {
+  .bbb-addons .nybe-addon__title { flex-direction: column-reverse; align-items: flex-start; gap: 0.5rem; }
+}
