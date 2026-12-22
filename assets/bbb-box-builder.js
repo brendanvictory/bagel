@@ -61,19 +61,10 @@
     ? cfg.labels.needMore.replace('[remaining]', cfg.sleeves - state.sleeves.length)
     : (req && req.error) || cfg.labels.needMore.replace('[remaining]', 0));
   const boxPrice = () => (state.option === 'subscription' && plan() ? plan().price : cfg.oncePrice);
-  // Add-ons recur on the box's plan if they share it, otherwise on their own plan with the same
-  // delivery frequency (or same name). No match = one-time add-on.
-  const addonPlanId = (a) => {
-    if (state.option !== 'subscription' || !state.planId) return null;
-    if (a.plans[String(state.planId)] != null) return String(state.planId);
-    const p = plan();
-    if (!p) return null;
-    const byKey = p.key && Object.entries(a.planKeys || {}).find(([, k]) => norm(k) === norm(p.key));
-    const byNm = Object.entries(a.planNames || {}).find(([, n]) => norm(n) === norm(p.name));
-    const match = byKey || byNm;
-    return match ? match[0] : null;
-  };
-  // Bagel lines follow the box's delivery frequency the same way add-ons do.
+  // Add-ons are always one-time: they ship once with the first box and never go on the
+  // subscription (owner's decision), even when the add-on product has its own selling plan.
+  const addonPlanId = () => null;
+  // Bagel lines follow the box's delivery frequency.
   const partsPlanId = () => {
     const pt = cfg.parts;
     if (!pt || state.option !== 'subscription' || !state.planId) return null;
@@ -98,10 +89,7 @@
     });
     return Array.from(counts.entries());
   };
-  const addonPrice = (a) => {
-    const id = addonPlanId(a);
-    return id && a.plans[id] != null ? a.plans[id] : a.price;
-  };
+  const addonPrice = (a) => a.price; // one-time price (add-ons are never on the plan)
   const chosenAddons = () => cfg.addons.filter((a) => state.addons.has(String(a.variantId)));
   const total = () => boxPrice() + chosenAddons().reduce((s, a) => s + addonPrice(a), 0);
   const freqText = () => {
@@ -242,7 +230,6 @@
     $$('[data-bbb-option]').forEach((r) => (r.checked = r.value === state.option));
     const subCard = $('[data-bbb-sub-card]');
     if (subCard) subCard.classList.toggle('is-selected', state.option === 'subscription');
-    $$('[data-bbb-every]').forEach((e) => (e.hidden = state.option !== 'subscription'));
 
     // Totals
     const dl = $('[data-bbb-totals]');
@@ -288,8 +275,9 @@
       const p = plan();
       disc.hidden = !(state.option === 'subscription' && p);
       if (p) {
-        $$('[data-bbb-disc-price]', disc).forEach((e) => (e.textContent = formatMoney(total() + shipPerBox())));
-        $$('[data-bbb-disc-items]', disc).forEach((e) => (e.textContent = formatMoney(total()))); // bagels + add-ons, before shipping
+        // Renewals are the box only (add-ons are first box only)
+        $$('[data-bbb-disc-price]', disc).forEach((e) => (e.textContent = formatMoney(boxPrice() + shipPerBox())));
+        $$('[data-bbb-disc-items]', disc).forEach((e) => (e.textContent = formatMoney(boxPrice()))); // bagels only, before shipping
         $$('[data-bbb-disc-ship]', disc).forEach((e) => (e.textContent = formatMoney(shipPerBox())));
         $$('[data-bbb-disc-freq]', disc).forEach((e) => (e.textContent = freqText()));
       }

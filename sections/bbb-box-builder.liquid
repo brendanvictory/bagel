@@ -478,7 +478,7 @@
                           </span>
                           {%- if pp_desc != blank -%}<span class="nybe-pp__desc">{{ pp_desc | escape }}</span>{%- endif -%}
                         </span>
-                        <span class="nybe-pp__price">+{{ av.price | money }}<span class="bbb-addon__every" data-bbb-every hidden> every box</span></span>
+                        <span class="nybe-pp__price">+{{ av.price | money }}</span>
                         {%- if section.settings.priority_note != blank -%}
                           <span class="nybe-pp__foot">{% render 'bbb-icon', name: 'package-check', size: 20, stroke: 2, class: 'nybe-pp__foot-icon' %}<span>{{ section.settings.priority_note | escape }}</span></span>
                         {%- endif -%}
@@ -515,7 +515,7 @@
                           {%- endif -%}
                           {%- assign a_desc = a.description | strip_html | strip -%}
                           {%- if a_desc != blank -%}<span class="nybe-addon__desc">{% if a_wide %}{{ a_desc | truncatewords: 40 | escape }}{% else %}{{ a_desc | truncatewords: 12 | escape }}{% endif %}</span>{%- endif -%}
-                          <span class="bbb-addon__price">+{{ av.price | money }}<span class="bbb-addon__every" data-bbb-every hidden> every box</span></span>
+                          <span class="bbb-addon__price">+{{ av.price | money }}</span>
                         </span>
                         <span class="bbb-addon__check" aria-hidden="true"></span>
                       </label>
@@ -960,7 +960,7 @@
     { "type": "text", "id": "page2_heading", "label": "Heading", "default": "Finish your order" },
     { "type": "text", "id": "yourbox_title", "label": "Box summary title", "default": "Your dozen" },
     { "type": "text", "id": "step2_title", "label": "Add-ons title", "default": "Add-ons" },
-    { "type": "text", "id": "step2_hint", "label": "Add-ons hint", "default": "Subscribers get add-ons in every box." },
+    { "type": "text", "id": "step2_hint", "label": "Add-ons hint", "default": "Make your box even better with these fan favorites." },
     { "type": "text", "id": "priority_badge", "label": "Priority Packing add-on: badge", "default": "Ships first" },
     { "type": "text", "id": "wide_badge", "label": "Spreader add-on: badge", "default": "Limited offer" },
     { "type": "text", "id": "priority_note", "label": "Priority Packing add-on: benefit line", "default": "Packed first on bake day, then out the door with UPS." },
