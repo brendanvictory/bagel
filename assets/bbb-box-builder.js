@@ -91,7 +91,7 @@
   };
   const addonPrice = (a) => a.price; // one-time price (add-ons are never on the plan)
   const chosenAddons = () => cfg.addons.filter((a) => state.addons.has(String(a.variantId)));
-  const total = () => boxPrice() + chosenAddons().reduce((s, a) => s + addonPrice(a), 0);
+  const total = () => boxPrice() + chosenAddons().reduce((s, a) => s + addonPrice(a), 0) + remoteFee();
   const freqText = () => {
     const p = plan();
     if (!p) return '';
@@ -129,6 +129,37 @@
   const leadSavedEvent = (ok, zip, key) => document.dispatchEvent(new CustomEvent('bbb:lead', {
     detail: { saved: true, deliverable: !!ok, zip: zip || '', source: (cfg.lead && cfg.lead.source) || 'builder', key: `builder:${key || zip || Date.now()}` },
   }));
+  // UPS remote-area fee: the delivery-check ZIP (this visit's, else the saved one) on the UPS remote list
+  // (assets/nybe-remote-zips.js) adds the "Remote area delivery" line, on the box's plan so it repeats every box.
+  let remoteSet = null;
+  const isRemoteZip = (z) => {
+    if (!z || typeof window.NYBE_REMOTE_ZIPS !== 'string') return false;
+    if (!remoteSet) remoteSet = new Set(window.NYBE_REMOTE_ZIPS.split(' '));
+    return remoteSet.has(z);
+  };
+  const remoteZip = () => {
+    if (leadLanded && leadLanded.status === 'ok' && leadLanded.zip) return leadLanded.zip;
+    const d = leadSaved();
+    return (d && d.zip) || '';
+  };
+  const remoteOn = () => !!(cfg.remote && isRemoteZip(remoteZip()));
+  // Plan for a line that follows the box's delivery frequency (same plan, else same frequency or name)
+  const followPlanId = (o) => {
+    if (!o || state.option !== 'subscription' || !state.planId) return null;
+    if (o.plans && o.plans[String(state.planId)] != null) return String(state.planId);
+    const p = plan();
+    if (!p) return null;
+    const byKey = p.key && Object.entries(o.planKeys || {}).find(([, k]) => norm(k) === norm(p.key));
+    const byNm = Object.entries(o.planNames || {}).find(([, n]) => norm(n) === norm(p.name));
+    const m = byKey || byNm;
+    return m ? m[0] : null;
+  };
+  const remotePlanId = () => (remoteOn() ? followPlanId(cfg.remote) : null);
+  const remoteFee = () => {
+    if (!remoteOn()) return 0;
+    const id = remotePlanId();
+    return id && cfg.remote.plans[id] != null ? cfg.remote.plans[id] : cfg.remote.price;
+  };
   // Lower 48 + DC only: reject AK, HI, PR/VI, Guam & Pacific territories, APO/FPO, unassigned 000–004.
   const zipDeliverable = (zip) => {
     const p = Number(zip.slice(0, 3));
@@ -243,6 +274,7 @@
       const label = state.option === 'subscription' ? `${cfg.title} (${freqText()})` : cfg.title;
       row(label, state.option ? formatMoney(boxPrice()) : '—');
       chosenAddons().forEach((a) => row(a.title, formatMoney(addonPrice(a))));
+      if (remoteOn()) row(cfg.remote.title, formatMoney(remoteFee()));
       if (promoOn()) row(cfg.promo.title, 'Free');
       // Shipping: shown in its own card when the section has one, else as a summary row
       const shipAmt = $('[data-bbb-ship-amt]');
@@ -254,14 +286,14 @@
     // Display only: how much the subscription saves versus buying the same items one-time.
     const savingEl = $('[data-bbb-saving]');
     if (savingEl) {
-      const listTotal = cfg.oncePrice + chosenAddons().reduce((sum, a) => sum + a.price, 0);
+      const listTotal = cfg.oncePrice + chosenAddons().reduce((sum, a) => sum + a.price, 0) + remoteFee();
       const saved = state.option === 'subscription' ? listTotal - total() : 0;
       savingEl.hidden = !(saved > 0);
       if (saved > 0) $('[data-bbb-saving-text]', savingEl).textContent = (cfg.labels.saving || '').replace('[amount]', formatMoney(saved));
     }
     const barSave = $('[data-bbb-bar-saving]');
     if (barSave) {
-      const listTotal = cfg.oncePrice + chosenAddons().reduce((sum, a) => sum + a.price, 0);
+      const listTotal = cfg.oncePrice + chosenAddons().reduce((sum, a) => sum + a.price, 0) + remoteFee();
       const saved = state.option === 'subscription' ? listTotal - total() : 0;
       barSave.hidden = !(saved > 0);
       if (saved > 0) $('[data-bbb-bar-saving-amt]', barSave).textContent = formatMoney(saved);
@@ -275,9 +307,10 @@
       const p = plan();
       disc.hidden = !(state.option === 'subscription' && p);
       if (p) {
-        // Renewals are the box only (add-ons are first box only)
-        $$('[data-bbb-disc-price]', disc).forEach((e) => (e.textContent = formatMoney(boxPrice() + shipPerBox())));
-        $$('[data-bbb-disc-items]', disc).forEach((e) => (e.textContent = formatMoney(boxPrice()))); // bagels only, before shipping
+        // Renewals are the box (+ the remote-area fee when it's on the plan); add-ons are first box only
+        const renew = boxPrice() + (remotePlanId() ? remoteFee() : 0);
+        $$('[data-bbb-disc-price]', disc).forEach((e) => (e.textContent = formatMoney(renew + shipPerBox())));
+        $$('[data-bbb-disc-items]', disc).forEach((e) => (e.textContent = formatMoney(renew))); // before shipping
         $$('[data-bbb-disc-ship]', disc).forEach((e) => (e.textContent = formatMoney(shipPerBox())));
         $$('[data-bbb-disc-freq]', disc).forEach((e) => (e.textContent = freqText()));
       }
@@ -730,7 +763,9 @@
       window.setTimeout(() => {
         const note = $('[data-bbb-lead-landed]');
         if (note) {
-          $('[data-bbb-lead-landed-text]', note).textContent = fill(cfg.lead.okText, landed.zip);
+          let msg = fill(cfg.lead.okText, landed.zip);
+          if (remoteOn() && cfg.remote.text) msg += ` ${cfg.remote.text.replace('[fee]', formatMoney(cfg.remote.price))}`;
+          $('[data-bbb-lead-landed-text]', note).textContent = msg;
           note.hidden = false;
         }
         const nav = $('[data-bbb-nav-lead]');
@@ -796,6 +831,10 @@
       const ap = addonPlanId(a);
       items.push({ id: a.variantId, quantity: 1, properties: { _box_id: boxId }, ...(ap ? { selling_plan: Number(ap) } : {}) });
     });
+    if (remoteOn()) {
+      const rp = remotePlanId();
+      items.push({ id: cfg.remote.variantId, quantity: 1, properties: { _box_id: boxId }, ...(rp ? { selling_plan: Number(rp) } : {}) });
+    }
     // Free offer item: always one-time (never on a plan), so it ships once with the first box.
     if (promoOn()) items.push({ id: cfg.promo.variantId, quantity: 1, properties: { _box_id: boxId, _offer: cfg.promo.code } });
 
