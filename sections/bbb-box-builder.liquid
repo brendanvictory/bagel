@@ -814,6 +814,31 @@
           "price": {{ promo_v.price | json }},
           "code": {{ section.settings.promo_code | strip | json }}
         }{%- else -%}null{%- endif -%},
+        "remote": {%- liquid
+          # UPS remote-area fee: product "Remote Area Delivery" (handle remote-area-delivery); added when the delivery-check ZIP is on the UPS remote list
+          assign rf = all_products['remote-area-delivery']
+          assign rfv = rf.selected_or_first_available_variant
+        -%}{%- if rfv and rfv.available -%}{
+          "variantId": {{ rfv.id | json }},
+          "title": "Remote area delivery",
+          "price": {{ rfv.price | json }},
+          "text": "It's a UPS remote delivery area, so a [fee] remote area fee is added to each box.",
+          "plans": {
+            {%- for alloc in rfv.selling_plan_allocations -%}
+              {{ alloc.selling_plan.id | append: '' | json }}: {{ alloc.price | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          },
+          "planNames": {
+            {%- for alloc in rfv.selling_plan_allocations -%}
+              {{ alloc.selling_plan.id | append: '' | json }}: {{ alloc.selling_plan.name | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          },
+          "planKeys": {
+            {%- for alloc in rfv.selling_plan_allocations -%}
+              {{ alloc.selling_plan.id | append: '' | json }}: {{ alloc.selling_plan.options | map: 'value' | join: ' / ' | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          }
+        }{%- else -%}null{%- endif -%},
         "lead": {
           "enabled": {{ lead_on | json }},
           "source": {{ section.settings.lead_source | default: 'builder' | handleize | json }},
@@ -899,6 +924,7 @@
   </div>
 </section>
 
+<script src="{{ 'nybe-remote-zips.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'bbb-box-builder.js' | asset_url }}" defer="defer"></script>
 
 {%- if template.name == 'product' and section.settings.product == blank -%}
