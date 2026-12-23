@@ -820,7 +820,7 @@
           assign rfv = rf.selected_or_first_available_variant
         -%}{%- if rfv and rfv.available -%}{
           "variantId": {{ rfv.id | json }},
-          "title": "Remote area delivery",
+          "title": {{ rf.title | default: 'Remote area delivery fee' | json }},
           "price": {{ rfv.price | json }},
           "text": "It's a UPS remote delivery area, so a [fee] remote area fee is added to each box.",
           "plans": {
