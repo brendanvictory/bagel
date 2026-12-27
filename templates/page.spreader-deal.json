@@ -254,7 +254,7 @@
         "lead_button": "Check delivery",
         "lead_sms_text": "Text me offers from New York Bagel Express. I agree to receive recurring automated marketing texts at the number above. Consent isn't required to buy. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
         "lead_disclosure": "<p>By continuing you agree to get emails from New York Bagel Express about your box and offers. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>",
-        "promo_product": "bagel-spreader",
+        "promo_product": "bagel-spreader-1",
         "parts_product": "bagels-1",
         "promo_line2": "On us with this box. Packed right in with your bagels.",
         "addons_override": ["priority-packing-1", "mini-bagels-7"],
