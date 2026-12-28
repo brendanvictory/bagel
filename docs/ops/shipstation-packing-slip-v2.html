@@ -1,66 +1,104 @@
 <!--
   New York Bagel Express — ShipStation packing slip (4" x 6", portrait) for the NEW single-page editor
   (Settings > Templates > Packing Slips > Packing Slip Editor). Paste this whole file into the code box.
-  Uses ShipStation Liquid ({{ order_number }}, {% for item in items %}) plus one field replacement
+  Uses ShipStation Liquid ({{ order.order_number }}, {{ recipient.street_1 }}, {{ item.product_name }}, {% for item in items %}) plus one field replacement
   ([Notes from Buyer]). Lines with no SKU (coupons, FREEMINIS) are skipped; "Included in your dozen - "
   is trimmed so each flavor fits on one line. Tested: 4 flavors + box + minis + priority + spreader +
   gift note + customer note fits on one 4x6 page. The older 4-section version is shipstation-packing-slip.html.
 -->
 <html>
-<head>
-<style>
-  * { font-family: Arial, Helvetica, sans-serif; box-sizing: border-box; color: #000; }
-  body { margin: 0; width: 4in; padding: 0.1in 0.15in; }
-  table { width: 100%; border-collapse: collapse; }
-  .logo img { max-width: 1.5in; max-height: 0.6in; }
-  .order { font-size: 26px; font-weight: bold; text-align: right; }
-  .date { font-size: 14px; text-align: right; }
-  .shipto { font-size: 16px; padding-top: 4px; line-height: 1.2; }
-  .bar { border-top: 3px solid #000; height: 4px; padding: 0; }
-  .h { font-size: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: .5px; padding: 4px 0; }
-  th { font-size: 18px; font-weight: bold; border-bottom: 2px solid #000; padding: 4px; }
-  .q { width: 0.6in; font-size: 22px; font-weight: bold; text-align: center; border-bottom: 1px solid #999; padding: 3px 2px; }
-  .i { font-size: 19px; border-bottom: 1px solid #999; padding: 3px 4px; text-align: left; }
-  .chk { display: inline-block; width: 14px; height: 14px; border: 2px solid #000; margin-right: 6px; vertical-align: -1px; }
-  .note { font-size: 16px; border: 2px dashed #000; padding: 4px; margin-top: 6px; }
-  .cnote { font-size: 16px; padding-top: 4px; }
-  .foot { font-size: 12px; text-align: center; padding-top: 6px; }
-  .thanks { font-size: 16px; font-weight: bold; }
-</style>
-</head>
-<body>
-  <table>
-    <tr>
-      <td class="logo" valign="middle">{% if store.logo_url != blank %}<img src="{{ store.logo_url }}" />{% endif %}</td>
-      <td valign="top">
-        <div class="order">#{{ order_number }}</div>
-        <div class="date">{{ order_date }}</div>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" class="shipto"><b>Ship to:</b> {{ recipient.name }} · {{ recipient.address1 }}{% if recipient.address2 != blank %}, {{ recipient.address2 }}{% endif %}, {{ recipient.city }}, {{ recipient.state }} {{ recipient.zip }}</td>
-    </tr>
-    <tr><td colspan="2" class="bar"></td></tr>
-    <tr><td colspan="2" class="h">Pack this box — bagels by flavor, then extras</td></tr>
-  </table>
-
-  <table>
-    <tr>
-      <th class="q">QTY</th>
-      <th class="i">ITEM</th>
-    </tr>
-    {% for item in items %}{% if item.sku != blank %}
-    <tr>
-      <td class="q">{{ item.quantity }}</td>
-      <td class="i"><span class="chk"></span>{{ item.name | remove: 'Included in your dozen - ' }}</td>
-    </tr>
-    {% endif %}{% endfor %}
-  </table>
-
-  <table>
-    {% if gift_message != blank %}<tr><td><div class="note"><b>Gift note:</b> {{ gift_message }}</div></td></tr>{% endif %}
-    <tr><td class="cnote"><b>Customer note:</b> [Notes from Buyer]</td></tr>
-    <tr><td class="foot"><span class="thanks">Thanks for ordering real New York bagels!</span><br>Returns: 435 Brook Ave, Deer Park, NY 11729 · {{ store.email }}</td></tr>
-  </table>
-</body>
-</html>
+    <head>
+        <style>
+            * { font-family: Arial, Helvetica, sans-serif; box-sizing: border-box; color: #000; }
+            body { margin: 0; width: 4in; padding: 0.1in 0.15in; }
+            table { width: 100%; border-collapse: collapse; }
+            .logo img { max-width: 1.5in; max-height: 0.6in; }
+            .order { font-size: 18px; font-weight: bold; text-align: right; }
+            .date { font-size: 10px; text-align: right; }
+            .shipto { font-size: 11px; padding-top: 4px; line-height: 1.2; }
+            .bar { border-top: 3px solid #000; height: 4px; padding: 0; }
+            .h { font-size: 10.5px; font-weight: bold; text-transform: uppercase; letter-spacing: .5px; padding: 4px 0; }
+            th { font-size: 12.5px; font-weight: bold; border-bottom: 2px solid #000; padding: 4px; }
+            .q { width: 0.6in; font-size: 15.5px; font-weight: bold; text-align: center; border-bottom: 1px solid #999; padding: 3px 2px; }
+            .i { font-size: 13.5px; border-bottom: 1px solid #999; padding: 3px 4px; text-align: left; }
+            .chk { display: inline-block; width: 10px; height: 10px; border: 2px solid #000; margin-right: 6px; vertical-align: -1px; }
+            .note { font-size: 11px; border: 2px dashed #000; padding: 4px; margin-top: 6px; }
+            .cnote { font-size: 11px; padding-top: 4px; }
+            .foot { font-size: 8.5px; text-align: center; padding-top: 6px; }
+            .thanks { font-size: 11px; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+        <table>
+            <tr>
+                <td class="logo" valign="middle">
+                    {% if store.logo_url != blank %}
+                        <img src="{{ store.logo_url }}" />
+                    {% endif %}
+                </td>
+                <td valign="top">
+                    <div class="order">#{{ order.order_number }}</div>
+                    <div class="date">{{ order.order_date }}</div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="shipto">
+                    <b>Ship to:</b>
+                    {{ recipient.name }}
+                    ·
+                    {{ recipient.street_1 }}
+                    {% if recipient.street_2 != blank %},
+                        {{ recipient.street_2 }}
+                        {% endif %},
+                        {{ recipient.city }},
+                        {{ recipient.state }}
+                       {{ recipient.postal_code }} 
+                    </td>
+                </tr>
+                <tr><td colspan="2" class="bar"></td></tr>
+                <tr><td colspan="2" class="h">Pack this box — bagels by flavor, then extras</td></tr>
+            </table>
+            <table>
+                <tr>
+                    <th class="q">QTY</th>
+                    <th class="i">ITEM</th>
+                </tr>
+                {% for item in items %}
+                    {% if item.sku != blank %}
+                        <tr>
+                            <td class="q">{{ item.quantity }}</td>
+                            <td class="i">
+                                <span class="chk"></span>
+                               {{ item.product_name | remove: 'Included in your dozen - ' }}
+                            </td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+            <table>
+                {% if order.gift_message != blank %}
+                    <tr>
+                        <td>
+                            <div class="note">
+                                <b>Gift note:</b>
+                                {{ order.gift_message }}
+                            </div>
+                        </td>
+                    </tr>
+                {% endif %}
+                <tr>
+                    <td class="cnote">
+                        <b>Customer note:</b>
+                        [Notes from Buyer]
+                    </td>
+                </tr>
+                <tr>
+                    <td class="foot">
+                        <span class="thanks">Thanks for ordering real New York bagels!</span>
+                        <br  />
+                        Returns: 435 Brook Ave, Deer Park, NY 11729 · {{ store.email }}
+                    </td>
+                </tr>
+            </table>
+        </body>
+    </html>
